@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Marihuana: Efectos en el Cuerpo y Usos Medicinales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        h1, h2, h3, .title-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Animated gradient background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Pulse glow */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(74, 222, 128, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(74, 222, 128, 0.6); }
+        }
+        
+        .glow-effect {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        /* Organ hover effects - disabled on touch */
+        @media (hover: hover) {
+            .organ-card:hover {
+                transform: translateY(-10px) scale(1.02);
+            }
+            
+            .flip-card:hover .flip-card-inner {
+                transform: rotateY(180deg);
+            }
+        }
+        
+        .organ-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .organ-card:active {
+            transform: scale(0.98);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #4ade80;
+            border-radius: 3px;
+        }
+        
+        /* Grid pattern overlay */
+        .grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(74, 222, 128, 0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        
+        /* Glass morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Tab transitions */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Card flip - Mobile optimized */
+        .flip-card {
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            transition: transform 0.6s;
+            -webkit-transition: -webkit-transform 0.6s;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+        
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Touch feedback */
+        .touch-feedback:active {
+            opacity: 0.7;
+        }
+        
+        /* Prevent text selection on interactive elements */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Safe area for notched phones */
+        @supports (padding-top: env(safe-area-inset-top)) {
+            .safe-top {
+                padding-top: env(safe-area-inset-top);
+            }
+            
+            .safe-bottom {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+        
+        /* Responsive typography */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.1;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Swipe hint animation */
+        @keyframes swipe-hint {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+        
+        .swipe-hint {
+            animation: swipe-hint 1.5s ease-in-out infinite;
+        }
+        
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen safe-top safe-bottom">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10 safe-top">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-green-500 rounded-full glow-effect flex items-center justify-center">
+                        <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <span class="title-font text-xl font-bold text-white">Cannabis<span class="text-green-400">Science</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#sistema-endocannabinoide" class="text-gray-300 hover:text-green-400 transition-colors">Sistema Endocannabinoide</a>
+                    <a href="#organos" class="text-gray-300 hover:text-green-400 transition-colors">Órganos Afectados</a>
+                    <a href="#medicinal" class="text-gray-300 hover:text-green-400 transition-colors">Usos Medicinales</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Menu">
+                    <svg id="menu-icon" class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="close-icon" class="w-6 h-6 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="mobile-menu fixed top-16 right-0 w-full h-[calc(100vh-4rem)] bg-black/95 backdrop-blur-xl md:hidden z-50">
+            <div class="flex flex-col p-6 space-y-4">
+                <a href="#sistema-endocannabinoide" onclick="toggleMobileMenu()" class="text-xl text-gray-300 hover:text-green-400 transition-colors py-3 border-b border-white/10">Sistema Endocannabinoide</a>
+                <a href="#organos" onclick="toggleMobileMenu()" class="text-xl text-gray-300 hover:text-green-400 transition-colors py-3 border-b border-white/10">Órganos Afectados</a>
+                <a href="#medicinal" onclick="toggleMobileMenu()" class="text-xl text-gray-300 hover:text-green-400 transition-colors py-3 border-b border-white/10">Usos Medicinales</a>
+                <a href="#comparador" onclick="toggleMobileMenu()" class="text-xl text-gray-300 hover:text-green-400 transition-colors py-3 border-b border-white/10">Comparador</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-16 md:pt-32 md:pb-20 px-4 overflow-hidden">
+        <div class="absolute inset-0 grid-pattern opacity-30"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="space-y-6 md:space-y-8 text-center lg:text-left">
+                    <div class="inline-block px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-sm font-medium">
+                        Información Científica Actualizada
+                    </div>
+                    <h1 class="hero-title text-4xl md:text-5xl lg:text-7xl font-bold leading-tight">
+                        El Cannabis y el <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">Cuerpo Humano</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-400 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                        Explora cómo los cannabinoides interactúan con tu sistema endocannabinoide y descubre los beneficios terapéuticos respaldados por la ciencia.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="scrollToSection('sistema-endocannabinoide')" class="px-8 py-4 bg-green-500 hover:bg-green-600 text-black font-bold rounded-full transition-all transform hover:scale-105 glow-effect touch-feedback">
+                            Explorar Sistema
+                        </button>
+                        <button onclick="scrollToSection('medicinal')" class="px-8 py-4 border border-green-500/50 hover:bg-green-500/10 text-green-400 font-bold rounded-full transition-all touch-feedback">
+                            Usos Medicinales
+                        </button>
+                    </div>
+                </div>
+                <div class="relative float-anim mt-8 lg:mt-0">
+                    <div class="relative w-full max-w-xs md:max-w-sm mx-auto aspect-square">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/20 to-emerald-600/20 rounded-full blur-3xl"></div>
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-2xl">
+                            <!-- Simplified body silhouette -->
+                            <defs>
+                                <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#4ade80;stop-opacity:0.8" />
+                                    <stop offset="100%" style="stop-color:#059669;stop-opacity:0.8" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M100,20 C85,20 75,30 75,45 C75,55 80,60 85,65 C70,70 60,85 60,110 L60,180 L85,180 L85,130 L115,130 L115,180 L140,180 L140,110 C140,85 130,70 115,65 C120,60 125,55 125,45 C125,30 115,20 100,20 Z" 
+                                  fill="none" stroke="url(#bodyGrad)" stroke-width="2" opacity="0.6"/>
+                            
+                            <!-- Brain -->
+                            <circle cx="100" cy="40" r="8" fill="#4ade80" class="animate-pulse" opacity="0.8">
+                                <animate attributeName="r" values="8;12;8" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            
+                            <!-- Lungs -->
+                            <ellipse cx="85" cy="90" rx="10" ry="15" fill="#4ade80" opacity="0.6"/>
+                            <ellipse cx="115" cy="90" rx="10" ry="15" fill="#4ade80" opacity="0.6"/>
+                            
+                            <!-- Heart -->
+                            <circle cx="100" cy="85" r="6" fill="#ef4444" opacity="0.8" class="animate-pulse"/>
+                            
+                            <!-- Liver/Stomach area -->
+                            <ellipse cx="105" cy="115" rx="12" ry="8" fill="#4ade80" opacity="0.5"/>
+                            
+                            <!-- Connections -->
+                            <line x1="100" y1="40" x2="100" y2="85" stroke="#4ade80" stroke-width="1" opacity="0.4" stroke-dasharray="4"/>
+                            <line x1="100" y1="85" x2="85" y2="90" stroke="#4ade80" stroke-width="1" opacity="0.4"/>
+                            <line x1="100" y1="85" x2="115" y2="90" stroke="#4ade80" stroke-width="1" opacity="0.4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sistema Endocannabinoide Section -->
+    <section id="sistema-endocannabinoide" class="py-16 md:py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="section-title text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6">Sistema Endocannabinoide</h2>
+                <p class="text-gray-400 text-base md:text-lg max-w-2xl mx-auto px-4">
+                    El SEC es una red compleja de receptores y moléculas señalizadoras que mantiene el equilibrio homeostático en todo el cuerpo.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+                <!-- Receptores CB1 -->
+                <div class="glass rounded-2xl p-6 md:p-8 organ-card group cursor-pointer no-select" onclick="toggleDetails('cb1-details')">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-4 md:mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 md:w-8 md:h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2 md:mb-3 text-blue-400">Receptores CB1</h3>
+                    <p class="text-gray-400 text-sm md:text-base mb-3 md:mb-4">Principalmente en el sistema nervioso central</p>
+                    <div id="cb1-details" class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-2">
+                        <p>• Alta concentración en el cerebro y médula espinal</p>
+                        <p>• Regulan la neurotransmisión</p>
+                        <p>• Afectan la memoria, coordinación y percepción del dolor</p>
+                        <p>• El THC se une principalmente a estos receptores</p>
+                    </div>
+                    <div class="mt-4 text-blue-400 text-sm font-medium flex items-center gap-2">
+                        <span id="cb1-text">Ver más</span>
+                        <svg id="cb1-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Receptores CB2 -->
+                <div class="glass rounded-2xl p-6 md:p-8 organ-card group cursor-pointer no-select" onclick="toggleDetails('cb2-details')">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-green-500/20 rounded-2xl flex items-center justify-center mb-4 md:mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 md:w-8 md:h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2 md:mb-3 text-green-400">Receptores CB2</h3>
+                    <p class="text-gray-400 text-sm md:text-base mb-3 md:mb-4">Predominantemente en el sistema inmunológico</p>
+                    <div id="cb2-details" class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-2">
+                        <p>• Encontrados en células inmunes y tejidos periféricos</p>
+                        <p>• Regulan la respuesta inflamatoria</p>
+                        <p>• Modulan la función inmune</p>
+                        <p>• El CBD interactúa indirectamente con estos receptores</p>
+                    </div>
+                    <div class="mt-4 text-green-400 text-sm font-medium flex items-center gap-2">
+                        <span id="cb2-text">Ver más</span>
+                        <svg id="cb2-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Endocannabinoides -->
+                <div class="glass rounded-2xl p-6 md:p-8 organ-card group cursor-pointer no-select md:col-span-2 lg:col-span-1" onclick="toggleDetails('endo-details')">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-4 md:mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 md:w-8 md:h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2 md:mb-3 text-purple-400">Endocannabinoides</h3>
+                    <p class="text-gray-400 text-sm md:text-base mb-3 md:mb-4">Moléculas producidas naturalmente por el cuerpo</p>
+                    <div id="endo-details" class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-2">
+                        <p>• <strong>Anandamida (AEA):</strong> "La molécula de la dicha"</p>
+                        <p>• <strong>2-AG:</strong> El más abundante en el cerebro</p>
+                        <p>• Sintetizados bajo demanda (no almacenados)</p>
+                        <p>• Actúan como retrotransmisores neurológicos</p>
+                    </div>
+                    <div class="mt-4 text-purple-400 text-sm font-medium flex items-center gap-2">
+                        <span id="endo-text">Ver más</span>
+                        <svg id="endo-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Órganos Afectados Interactive Section -->
+    <section id="organos" class="py-16 md:py-20 px-4 bg-black/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 md:mb-16 px-4">
+                <h2 class="section-title text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6">Órganos y Sistemas Afectados</h2>
+                <p class="text-gray-400 text-base md:text-lg">Toca cada tarjeta para explorar los efectos específicos</p>
+                <p class="text-xs text-gray-500 mt-2 md:hidden">👆 Toca para voltear</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 px-2 md:px-0">
+                <!-- Cerebro -->
+                <div class="flip-card h-72 md:h-80 cursor-pointer no-select" onclick="flipCard(this)">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front glass rounded-2xl p-4 md:p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500/20 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                                <svg class="w-8 h-8 md:w-10 md:h-10 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-1 md:mb-2">Cerebro</h3>
+                            <p class="text-gray-400 text-sm">Sistema Nervioso Central</p>
+                            <div class="mt-3 md:mt-4 text-xs text-blue-400 flex items-center gap-1">
+                                <span class="md:hidden">Toca para voltear</span>
+                                <span class="hidden md:inline">Pasa el mouse para voltear</span>
+                                <svg class="w-3 h-3 swipe-hint md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass rounded-2xl p-4 md:p-6 flex flex-col justify-center bg-blue-900/20 border-blue-500/30">
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-blue-400">Efectos en el Cerebro</h3>
+                            <ul class="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-300 text-left">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-400 mt-0.5">•</span>
+                                    <span>Alteración de la memoria a corto plazo</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-400 mt-0.5">•</span>
+                                    <span>Cambios en la percepción sensorial</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-400 mt-0.5">•</span>
+                                    <span>Alteración del juicio y coordinación</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-400 mt-0.5">•</span>
+                                    <span>Incremento del apetito (efecto munchies)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-400 mt-0.5">•</span>
+                                    <span>Reducción de la ansiedad (dosis bajas)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pulmones -->
+                <div class="flip-card h-72 md:h-80 cursor-pointer no-select" onclick="flipCard(this)">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front glass rounded-2xl p-4 md:p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-cyan-500/20 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                                <svg class="w-8 h-8 md:w-10 md:h-10 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-1 md:mb-2">Pulmones</h3>
+                            <p class="text-gray-400 text-sm">Sistema Respiratorio</p>
+                            <div class="mt-3 md:mt-4 text-xs text-cyan-400 flex items-center gap-1">
+                                <span class="md:hidden">Toca para voltear</span>
+                                <svg class="w-3 h-3 swipe-hint md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass rounded-2xl p-4 md:p-6 flex flex-col justify-center bg-cyan-900/20 border-cyan-500/30">
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-cyan-400">Efectos Respiratorios</h3>
+                            <ul class="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-300 text-left">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyan-400 mt-0.5">•</span>
+                                    <span>Irritación de vías respiratorias (por humo)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyan-400 mt-0.5">•</span>
+                                    <span>Broncodilatación (expansión de bronquios)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyan-400 mt-0.5">•</span>
+                                    <span>Aumento de moco y tos crónica</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyan-400 mt-0.5">•</span>
+                                    <span>Riesgo reducido con vaporizadores vs. combustión</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corazón -->
+                <div class="flip-card h-72 md:h-80 cursor-pointer no-select" onclick="flipCard(this)">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front glass rounded-2xl p-4 md:p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-red-500/20 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                                <svg class="w-8 h-8 md:w-10 md:h-10 text-red-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-1 md:mb-2">Corazón</h3>
+                            <p class="text-gray-400 text-sm">Sistema Cardiovascular</p>
+                            <div class="mt-3 md:mt-4 text-xs text-red-400 flex items-center gap-1">
+                                <span class="md:hidden">Toca para voltear</span>
+                                <svg class="w-3 h-3 swipe-hint md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass rounded-2xl p-4 md:p-6 flex flex-col justify-center bg-red-900/20 border-red-500/30">
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-red-400">Efectos Cardiovasculares</h3>
+                            <ul class="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-300 text-left">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400 mt-0.5">•</span>
+                                    <span>Taquicardia (aumento de frecuencia cardíaca)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400 mt-0.5">•</span>
+                                    <span>Dilatación de vasos sanguíneos (ojos rojos)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400 mt-0.5">•</span>
+                                    <span>Cambios en la presión arterial</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400 mt-0.5">•</span>
+                                    <span>Potencial riesgo para personas con enfermedad cardíaca previa</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hígado -->
+                <div class="flip-card h-72 md:h-80 cursor-pointer no-select" onclick="flipCard(this)">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front glass rounded-2xl p-4 md:p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-yellow-500/20 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                                <svg class="w-8 h-8 md:w-10 md:h-10 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-1 md:mb-2">Hígado</h3>
+                            <p class="text-gray-400 text-sm">Metabolismo y Detoxificación</p>
+                            <div class="mt-3 md:mt-4 text-xs text-yellow-400 flex items-center gap-1">
+                                <span class="md:hidden">Toca para voltear</span>
+                                <svg class="w-3 h-3 swipe-hint md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass rounded-2xl p-4 md:p-6 flex flex-col justify-center bg-yellow-900/20 border-yellow-500/30">
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-yellow-400">Metabolismo Hepático</h3>
+                            <ul class="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-300 text-left">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-yellow-400 mt-0.5">•</span>
+                                    <span>Metabolización del THC en 11-OH-THC (más psicoactivo)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-yellow-400 mt-0.5">•</span>
+                                    <span>Interacciones con medicamentos (efecto del primer paso)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-yellow-400 mt-0.5">•</span>
+                                    <span>Edibles más potentes debido a metabolismo hepático</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-yellow-400 mt-0.5">•</span>
+                                    <span>Posible efecto protector contra daño hepático (estudios en curso)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistema Inmune -->
+                <div class="flip-card h-72 md:h-80 cursor-pointer no-select" onclick="flipCard(this)">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front glass rounded-2xl p-4 md:p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-green-500/20 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                                <svg class="w-8 h-8 md:w-10 md:h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-1 md:mb-2">Sistema Inmune</h3>
+                            <p class="text-gray-400 text-sm">Defensas del Organismo</p>
+                            <div class="mt-3 md:mt-4 text-xs text-green-400 flex items-center gap-1">
+                                <span class="md:hidden">Toca para voltear</span>
+                                <svg class="w-3 h-3 swipe-hint md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass rounded-2xl p-4 md:p-6 flex flex-col justify-center bg-green-900/20 border-green-500/30">
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-green-400">Modulación Inmune</h3>
+                            <ul class="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-300 text-left">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-green-400 mt-0.5">•</span>
+                                    <span>Efectos inmunosupresores (útil para autoinmunidad)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-green-400 mt-0.5">•</span>
+                                    <span>Reducción de citoquinas proinflamatorias</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-green-400 mt-0.5">•</span>
+                                    <span>Regulación de células T y B</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-green-400 mt-0.5">•</span>
+                                    <span>Potencial antiinflamatorio sistémico</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aparato Reproductor -->
+                <div class="flip-card h-72 md:h-80 cursor-pointer no-select" onclick="flipCard(this)">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front glass rounded-2xl p-4 md:p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-pink-500/20 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                                <svg class="w-8 h-8 md:w-10 md:h-10 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-1 md:mb-2">Reproductor</h3>
+                            <p class="text-gray-400 text-sm">Sistema Hormonal</p>
+                            <div class="mt-3 md:mt-4 text-xs text-pink-400 flex items-center gap-1">
+                                <span class="md:hidden">Toca para voltear</span>
+                                <svg class="w-3 h-3 swipe-hint md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass rounded-2xl p-4 md:p-6 flex flex-col justify-center bg-pink-900/20 border-pink-500/30">
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 text-pink-400">Efectos Hormonales</h3>
+                            <ul class="space-y-1 md:space-y-2 text-xs md:text-sm text-gray-300 text-left">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-pink-400 mt-0.5">•</span>
+                                    <span>Alteración temporal de niveles de testosterona</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-pink-400 mt-0.5">•</span>
+                                    <span>Efectos sobre el ciclo menstrual (evidencia mixta)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-pink-400 mt-0.5">•</span>
+                                    <span>Reducción de motilidad espermática (uso crónico)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-pink-400 mt-0.5">•</span>
+                                    <span>Contraindicado durante el embarazo</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usos Medicinales Section -->
+    <section id="medicinal" class="py-16 md:py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 md:mb-16 px-4">
+                <h2 class="section-title text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6">Aplicaciones Medicinales</h2>
+                <p class="text-gray-400 text-base md:text-lg">Cannabinoides aprobados y en investigación</p>
+            </div>
+
+            <!-- Tabs - Scrollable on mobile -->
+            <div class="flex overflow-x-auto pb-4 md:pb-0 md:flex-wrap justify-start md:justify-center gap-2 md:gap-4 mb-8 md:mb-12 px-4 md:px-0 no-select">
+                <button onclick="switchTab('dolor')" id="tab-dolor" class="tab-btn flex-shrink-0 px-4 md:px-6 py-2 md:py-3 rounded-full border border-green-500/50 bg-green-500/20 text-green-400 font-medium transition-all text-sm md:text-base whitespace-nowrap">
+                    Dolor Crónico
+                </button>
+                <button onclick="switchTab('neurologico')" id="tab-neurologico" class="tab-btn flex-shrink-0 px-4 md:px-6 py-2 md:py-3 rounded-full border border-white/20 text-gray-400 font-medium transition-all hover:border-green-500/50 hover:text-green-400 text-sm md:text-base whitespace-nowrap">
+                    Neurológico
+                </button>
+                <button onclick="switchTab('oncologico')" id="tab-oncologico" class="tab-btn flex-shrink-0 px-4 md:px-6 py-2 md:py-3 rounded-full border border-white/20 text-gray-400 font-medium transition-all hover:border-green-500/50 hover:text-green-400 text-sm md:text-base whitespace-nowrap">
+                    Oncológico
+                </button>
+                <button onclick="switchTab('psiquiatrico')" id="tab-psiquiatrico" class="tab-btn flex-shrink-0 px-4 md:px-6 py-2 md:py-3 rounded-full border border-white/20 text-gray-400 font-medium transition-all hover:border-green-500/50 hover:text-green-400 text-sm md:text-base whitespace-nowrap">
+                    Psiquiátrico
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="content-dolor" class="tab-content active px-2 md:px-0">
+                <div class="glass rounded-2xl md:rounded-3xl p-4 md:p-8 lg:p-12">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
+                        <div>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-green-400">Manejo del Dolor</h3>
+                            <p class="text-gray-300 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
+                                Los cannabinoides interactúan con los receptores CB1 y CB2 para modular la percepción del dolor y reducir la inflamación neuropática.
+                            </p>
+                            <div class="space-y-3 md:space-y-4">
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-green-500/20 rounded-lg flex items-center justify-center text-green-400 font-bold text-sm md:text-base">01</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Dolor Neuropático</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Eficaz en daño nervioso periférico y neuralgia post-herpética</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-green-500/20 rounded-lg flex items-center justify-center text-green-400 font-bold text-sm md:text-base">02</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Artritis Reumatoide</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Reducción de inflamación articular y rigidez matutina</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-green-500/20 rounded-lg flex items-center justify-center text-green-400 font-bold text-sm md:text-base">03</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Fibromialgia</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Mejora del sueño y reducción de puntos dolorosos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative mt-6 md:mt-0">
+                            <div class="absolute inset-0 bg-gradient-to-br from-green-500/20 to-emerald-600/20 rounded-2xl md:rounded-3xl blur-2xl"></div>
+                            <div class="relative glass rounded-xl md:rounded-2xl p-4 md:p-8 border border-green-500/20">
+                                <div class="text-center mb-4 md:mb-6">
+                                    <div class="text-4xl md:text-5xl font-bold text-green-400 mb-1 md:mb-2">30%</div>
+                                    <div class="text-sm md:text-base text-gray-400">Reducción promedio en intensidad del dolor</div>
+                                </div>
+                                <div class="space-y-2 md:space-y-3">
+                                    <div class="flex justify-between text-xs md:text-sm">
+                                        <span class="text-gray-400">Nabiximols (Sativex®)</span>
+                                        <span class="text-green-400">Aprobado</span>
+                                    </div>
+                                    <div class="w-full bg-white/10 rounded-full h-1.5 md:h-2">
+                                        <div class="bg-green-500 h-1.5 md:h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs md:text-sm mt-3 md:mt-4">
+                                        <span class="text-gray-400">Dronabinol</span>
+                                        <span class="text-green-400">Aprobado</span>
+                                    </div>
+                                    <div class="w-full bg-white/10 rounded-full h-1.5 md:h-2">
+                                        <div class="bg-green-500 h-1.5 md:h-2 rounded-full" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-neurologico" class="tab-content px-2 md:px-0">
+                <div class="glass rounded-2xl md:rounded-3xl p-4 md:p-8 lg:p-12">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
+                        <div>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-blue-400">Trastornos Neurológicos</h3>
+                            <p class="text-gray-300 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
+                                El CBD ha demostrado propiedades anticonvulsivas significativas, llevando a la aprobación del primer fármaco de cannabis por la FDA.
+                            </p>
+                            <div class="space-y-3 md:space-y-4">
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 font-bold text-sm md:text-base">01</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Epilepsia (Síndromes de Dravet y Lennox-Gastaut)</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Epidiolex® (CBD) aprobado por FDA - reduce convulsiones en 40-50%</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 font-bold text-sm md:text-base">02</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Esclerosis Múltiple</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Reducción de espasticidad y mejoría en movilidad</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 font-bold text-sm md:text-base">03</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Enfermedad de Parkinson</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Mejora de temblor y rigidez muscular</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative mt-6 md:mt-0">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-600/20 rounded-2xl md:rounded-3xl blur-2xl"></div>
+                            <div class="relative glass rounded-xl md:rounded-2xl p-6 md:p-8 border border-blue-500/20">
+                                <div class="flex items-center justify-center mb-4 md:mb-6">
+                                    <div class="w-16 h-16 md:w-24 md:h-24 bg-blue-500/20 rounded-full flex items-center justify-center">
+                                        <svg class="w-8 h-8 md:w-12 md:h-12 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <h4 class="text-lg md:text-xl font-bold mb-1 md:mb-2">Epidiolex®</h4>
+                                    <p class="text-xs md:text-sm text-gray-400 mb-3 md:mb-4">Primera medicina de cannabis aprobada por FDA (2018)</p>
+                                    <div class="inline-block px-3 py-1.5 md:px-4 md:py-2 bg-blue-500/20 rounded-full text-blue-400 text-xs md:text-sm">
+                                        CBD 100mg/ml solución oral
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-oncologico" class="tab-content px-2 md:px-0">
+                <div class="glass rounded-2xl md:rounded-3xl p-4 md:p-8 lg:p-12">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
+                        <div>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-purple-400">Soporte Oncológico</h3>
+                            <p class="text-gray-300 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
+                                Los cannabinoides son efectivos para manejar efectos secundarios de la quimioterapia y potencialmente inhiben el crecimiento tumoral (investigación preliminar).
+                            </p>
+                            <div class="space-y-3 md:space-y-4">
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400 font-bold text-sm md:text-base">01</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Náuseas y Vómitos por Quimioterapia</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Dronabinol y Nabilona aprobados - más efectivos que antieméticos tradicionales en casos refractarios</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400 font-bold text-sm md:text-base">02</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Estimulación del Apetito</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Prevención de caquexia cancerosa y mantenimiento de peso</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400 font-bold text-sm md:text-base">03</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Potencial Antitumoral</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Estudios preclínicos muestran apoptosis de células cancerosas (no conclusivo en humanos)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative mt-6 md:mt-0">
+                            <div class="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-600/20 rounded-2xl md:rounded-3xl blur-2xl"></div>
+                            <div class="relative glass rounded-xl md:rounded-2xl p-6 md:p-8 border border-purple-500/20">
+                                <h4 class="text-base md:text-lg font-bold mb-4 md:mb-6 text-center">Eficacia Antiemética</h4>
+                                <div class="space-y-3 md:space-y-4">
+                                    <div>
+                                        <div class="flex justify-between mb-1 md:mb-2 text-xs md:text-sm">
+                                            <span class="text-gray-300">Dronabinol</span>
+                                            <span class="text-purple-400">76% efectividad</span>
+                                        </div>
+                                        <div class="w-full bg-white/10 rounded-full h-2 md:h-3">
+                                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-2 md:h-3 rounded-full" style="width: 76%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1 md:mb-2 text-xs md:text-sm">
+                                            <span class="text-gray-300">Proclorperazina (tradicional)</span>
+                                            <span class="text-gray-400">48% efectividad</span>
+                                        </div>
+                                        <div class="w-full bg-white/10 rounded-full h-2 md:h-3">
+                                            <div class="bg-gray-600 h-2 md:h-3 rounded-full" style="width: 48%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 md:mt-6 p-3 md:p-4 bg-purple-500/10 rounded-xl border border-purple-500/20">
+                                    <p class="text-xs text-gray-400 text-center">
+                                        *Datos de estudios en náuseas refractarias a tratamiento estándar
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-psiquiatrico" class="tab-content px-2 md:px-0">
+                <div class="glass rounded-2xl md:rounded-3xl p-4 md:p-8 lg:p-12">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
+                        <div>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-orange-400">Salud Mental</h3>
+                            <p class="text-gray-300 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
+                                Uso controvertido pero prometedor en ciertos trastornos. Requiere supervisión médica estricta debido a la variabilidad individual en la respuesta.
+                            </p>
+                            <div class="space-y-3 md:space-y-4">
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 font-bold text-sm md:text-base">01</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Trastorno de Estrés Postraumático (TEPT)</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">Reducción de pesadillas y hypervigilancia (investigación en curso)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl border border-yellow-500/30">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center text-yellow-400 font-bold text-lg">⚠</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Esquizofrenia y Psicosis</h4>
+                                        <p class="text-xs md:text-sm text-gray-400"><strong>Contraindicado:</strong> THC puede precipitar episodios psicóticos en individuos vulnerables</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 font-bold text-sm md:text-base">02</div>
+                                    <div>
+                                        <h4 class="font-bold text-sm md:text-base">Ansiedad Social</h4>
+                                        <p class="text-xs md:text-sm text-gray-400">CBD muestra efectos ansiolíticos sin efectos psicoactivos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative mt-6 md:mt-0">
+                            <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-red-600/20 rounded-2xl md:rounded-3xl blur-2xl"></div>
+                            <div class="relative glass rounded-xl md:rounded-2xl p-4 md:p-8 border border-orange-500/20">
+                                <div class="text-center mb-4 md:mb-6">
+                                    <h4 class="text-base md:text-lg font-bold mb-3 md:mb-4">Efecto Bimodal del THC</h4>
+                                                                        <div class="h-2 bg-gradient-to-r from-green-500 via-yellow-500 to-red-500 rounded-full"></div>
+                                    <div class="flex justify-between text-xs mt-2 text-gray-400">
+                                        <span class="text-left">Baja dosis<br/><span class="text-green-400">Ansiolítico</span></span>
+                                        <span class="text-center">Dosis<br/>Moderada</span>
+                                        <span class="text-right">Alta dosis<br/><span class="text-red-400">Ansiogénico</span></span>
+                                    </div>
+                                </div>
+                                <div class="p-3 md:p-4 bg-orange-500/10 rounded-xl border border-orange-500/20">
+                                    <p class="text-xs md:text-sm text-gray-300 text-center">
+                                        <strong>Nota importante:</strong> El CBD contrarresta los efectos ansiogénicos del THC. Relación THC:CBD crítica para efectos terapéuticos.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Comparison Tool -->
+    <section id="comparador" class="py-16 md:py-20 px-4 bg-black/50">
+        <div class="max-w-4xl mx-auto px-2 md:px-4">
+            <div class="text-center mb-8 md:mb-12">
+                <h2 class="section-title text-2xl md:text-3xl lg:text-4xl font-bold mb-3 md:mb-4">Comparador de Cannabinoides</h2>
+                <p class="text-gray-400 text-sm md:text-base">Selecciona para comparar propiedades</p>
+            </div>
+            
+            <div class="glass rounded-2xl p-4 md:p-8">
+                <div class="grid grid-cols-2 gap-3 md:gap-6 mb-6 md:mb-8">
+                    <button onclick="selectCompound('thc')" id="btn-thc" class="p-4 md:p-6 rounded-xl border-2 border-green-500 bg-green-500/10 text-left transition-all hover:bg-green-500/20 compound-btn active touch-feedback">
+                        <div class="flex justify-between items-center mb-1 md:mb-2">
+                            <span class="text-xl md:text-2xl font-bold text-green-400">THC</span>
+                            <span class="text-[10px] md:text-xs bg-green-500 text-black px-2 py-1 rounded-full">Psicoactivo</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-gray-400">Tetrahidrocannabinol</p>
+                    </button>
+                    
+                    <button onclick="selectCompound('cbd')" id="btn-cbd" class="p-4 md:p-6 rounded-xl border-2 border-transparent bg-white/5 text-left transition-all hover:bg-white/10 compound-btn touch-feedback">
+                        <div class="flex justify-between items-center mb-1 md:mb-2">
+                            <span class="text-xl md:text-2xl font-bold text-blue-400">CBD</span>
+                            <span class="text-[10px] md:text-xs bg-blue-500 text-white px-2 py-1 rounded-full">No psicoactivo</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-gray-400">Cannabidiol</p>
+                    </button>
+                </div>
+
+                <div id="thc-info" class="compound-info">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+                        <div class="bg-white/5 p-3 md:p-4 rounded-xl">
+                            <h4 class="font-bold text-green-400 mb-2 text-sm md:text-base">Efectos Principales</h4>
+                            <ul class="text-xs md:text-sm text-gray-300 space-y-1">
+                                <li>• Euforia y relajación</li>
+                                <li>• Alteración sensorial</li>
+                                <li>• Aumento del apetito</li>
+                                <li>• Analgésico potente</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/5 p-3 md:p-4 rounded-xl">
+                            <h4 class="font-bold text-green-400 mb-2 text-sm md:text-base">Interacción</h4>
+                            <ul class="text-xs md:text-sm text-gray-300 space-y-1">
+                                <li>• Agonista CB1/CB2</li>
+                                <li>• Alta afinidad receptores</li>
+                                <li>• Efecto entourage potenciado</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/5 p-3 md:p-4 rounded-xl">
+                            <h4 class="font-bold text-green-400 mb-2 text-sm md:text-base">Consideraciones</h4>
+                            <ul class="text-xs md:text-sm text-gray-300 space-y-1">
+                                <li>• Puede causar ansiedad</li>
+                                <li>• Efectos cognitivos temporales</li>
+                                <li>• Tolerancia con uso crónico</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cbd-info" class="compound-info hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+                        <div class="bg-white/5 p-3 md:p-4 rounded-xl">
+                            <h4 class="font-bold text-blue-400 mb-2 text-sm md:text-base">Efectos Principales</h4>
+                            <ul class="text-xs md:text-sm text-gray-300 space-y-1">
+                                <li>• Antiinflamatorio</li>
+                                <li>• Ansiolítico</li>
+                                <li>• Anticonvulsivo</li>
+                                <li>• Neuroprotector</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/5 p-3 md:p-4 rounded-xl">
+                            <h4 class="font-bold text-blue-400 mb-2 text-sm md:text-base">Mecanismo</h4>
+                            <ul class="text-xs md:text-sm text-gray-300 space-y-1">
+                                <li>• Antagonista indirecto CB1</li>
+                                <li>• Modulador 5-HT1A</li>
+                                <li>• Inhibidor FAAH (anandamida)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/5 p-3 md:p-4 rounded-xl">
+                            <h4 class="font-bold text-blue-400 mb-2 text-sm md:text-base">Ventajas</h4>
+                            <ul class="text-xs md:text-sm text-gray-300 space-y-1">
+                                <li>• Sin efecto "high"</li>
+                                <li>• Buena tolerabilidad</li>
+                                <li>• Legal en más jurisdicciones</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warning Section -->
+    <section class="py-12 md:py-16 px-4">
+        <div class="max-w-4xl mx-auto px-2 md:px-4">
+            <div class="glass rounded-2xl p-4 md:p-8 border border-red-500/30 bg-red-500/5">
+                <div class="flex flex-col md:flex-row md:items-start gap-4">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-red-500/20 rounded-full flex items-center justify-center flex-shrink-0 mx-auto md:mx-0">
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg md:text-xl font-bold text-red-400 mb-3 text-center md:text-left">Advertencias Importantes</h3>
+                        <ul class="space-y-2 md:space-y-3 text-gray-300 text-xs md:text-sm">
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-400 mt-0.5">•</span>
+                                <span><strong>Menores de 25 años:</strong> El uso puede afectar el desarrollo del cortex prefrontal.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-400 mt-0.5">•</span>
+                                <span><strong>Embarazo y lactancia:</strong> Contraindicado absoluto - riesgo de defectos del tubo neural.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-400 mt-0.5">•</span>
+                                <span><strong>Historia psiquiátrica:</strong> Puede desencadenar episodios psicóticos en individuos predispuestos.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-400 mt-0.5">•</span>
+                                <span><strong>Interacciones:</strong> Puede interactuar con anticoagulantes, antidepresivos y otros medicamentos.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-400 mt-0.5">•</span>
+                                <span><strong>Conducción:</strong> No operar vehículos bajo los efectos del cannabis.</span>
+                            </li>
+                        </ul>
+                        <p class="mt-4 md:mt-6 text-[10px] md:text-xs text-gray-500 text-center md:text-left">
+                            Esta información es educativa y no constituye asesoramiento médico. Consulta siempre a un profesional de la salud antes de iniciar tratamientos con cannabis medicinal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 md:py-12 px-4 border-t border-white/10">
+        <div class="max-w-7xl mx-auto text-center px-2">
+            <div class="flex justify-center items-center gap-2 mb-3 md:mb-4">
+                <div class="w-5 h-5 md:w-6 md:h-6 bg-green-500 rounded-full"></div>
+                <span class="title-font text-base md:text-lg font-bold">CannabisScience</span>
+            </div>
+            <p class="text-gray-500 text-xs md:text-sm px-4">
+                © 2026 Información educativa sobre cannabis y salud. Datos basados en evidencia científica actualizada.
+            </p>
+            <div class="mt-4 md:mt-6 flex justify-center gap-4 text-xs text-gray-600">
+                <a href="#" class="hover:text-green-400 transition-colors">Privacidad</a>
+                <span>|</span>
+                <a href="#" class="hover:text-green-400 transition-colors">Términos</a>
+                <span>|</span>
+                <a href="#" class="hover:text-green-400 transition-colors">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button onclick="scrollToTop()" id="back-to-top" class="fixed bottom-4 right-4 md:bottom-8 md:right-8 w-10 h-10 md:w-12 md:h-12 bg-green-500 text-black rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center z-40 hover:scale-110 touch-feedback">
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            menu.classList.toggle('open');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+            
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        // Scroll to section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 80; // Account for fixed header
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu.classList.contains('open')) {
+                toggleMobileMenu();
+            }
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Toggle details with icon rotation
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            const textId = id.replace('-details', '-text');
+            const iconId = id.replace('-details', '-icon');
+            const textElement = document.getElementById(textId);
+            const iconElement = document.getElementById(iconId);
+            
+            element.classList.toggle('hidden');
+            
+            if (textElement && iconElement) {
+                if (element.classList.contains('hidden')) {
+                    textElement.textContent = 'Ver más';
+                    iconElement.style.transform = 'rotate(0deg)';
+                } else {
+                    textElement.textContent = 'Ver menos';
+                    iconElement.style.transform = 'rotate(180deg)';
+                }
+            }
+        }
+
+        // Flip card for mobile (click) and desktop (hover)
+        function flipCard(card) {
+            // Only toggle if not already flipped (prevents double-toggle on some devices)
+            if (!card.classList.contains('flipped')) {
+                // Remove flipped class from all other cards
+                document.querySelectorAll('.flip-card').forEach(c => {
+                    if (c !== card) c.classList.remove('flipped');
+                });
+                card.classList.add('flipped');
+            } else {
+                card.classList.remove('flipped');
+            }
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected content
+            document.getElementById('content-' + tabName).classList.add('active');
+            
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-green-500/20', 'text-green-400', 'border-green-500/50');
+                btn.classList.add('text-gray-400', 'border-white/20');
+            });
+            
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove('text-gray-400', 'border-white/20');
+            activeBtn.classList.add('bg-green-500/20', 'text-green-400', 'border-green-500/50');
+        }
+
+        // Compound selector
+        function selectCompound(compound) {
+            // Update buttons
+            document.querySelectorAll('.compound-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-green-500', 'bg-green-500/10');
+                btn.classList.add('border-transparent', 'bg-white/5');
+            });
+            
+            const activeBtn = document.getElementById('btn-' + compound);
+            activeBtn.classList.remove('border-transparent', 'bg-white/5');
+            activeBtn.classList.add('active', 'border-green-500', 'bg-green-500/10');
+            
+            // Show/hide info
+            document.querySelectorAll('.compound-info').forEach(info => {
+                info.classList.add('hidden');
+            });
+            document.getElementById(compound + '-info').classList.remove('hidden');
+        }
+
+        // Back to top button visibility
+        window.addEventListener('scroll', () => {
+            const backToTop = document.getElementById('back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.remove('opacity-0', 'pointer-events-none');
+                backToTop.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                backToTop.classList.remove('opacity-100', 'pointer-events-auto');
+                backToTop.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.organ-card, .flip-card, .glass').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `all 0.6s ease ${index * 0.05}s`;
+            observer.observe(el);
+        });
+
+        // Handle resize to reset flipped cards on desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                // On desktop, we use hover, so remove flipped classes
+                document.querySelectorAll('.flip-card').forEach(card => {
+                    card.classList.remove('flipped');
+                });
+            }
+        });
+
+        // Prevent double-tap zoom on iOS
+        document.addEventListener('dblclick', function(event) {
+            event.preventDefault();
+        }, { passive: false });
+
+        // Add touch feedback to all buttons
+        document.querySelectorAll('button, .touch-feedback').forEach(el => {
+            el.addEventListener('touchstart', function() {
+                this.style.opacity = '0.7';
+            });
+            el.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
